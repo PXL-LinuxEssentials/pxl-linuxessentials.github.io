@@ -788,8 +788,8 @@ student@linux-ess:~$ ls -l memo
 
 We kunnen ook default ACL's toevoegen door de parameter `d:` toe te voegen of de optie `-d` te gebruiken. De default-instelling zorgt ervoor dat nieuwe subbestanden en submappen dezelfde ACL's krijgen als de opgegeven map.
 
-::: warning Machtigingen vereist voor default ACL's
-Default ACL's werken alleen als de groep of gebruiker ook daadwerkelijk de machtigingen heeft om het respectievelijke bestand of de respectievelijke map aan te maken!
+::: warning Een default ACL geeft geen toegang tot de map zelf
+Een default ACL bepaalt alleen welke ACL nieuwe bestanden en mappen krijgen. Om iets in de map aan te maken heeft een gebruiker of groep `w` en `x` nodig op die map zelf, via de gewone rechten of via een gewone ACL (zonder `d:`).
 :::
 
 ```bash

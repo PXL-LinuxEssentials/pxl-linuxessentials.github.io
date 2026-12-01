@@ -672,6 +672,8 @@ Last mount time:          Sun Dec  1 10:21:35 2024
 Maximum mount count:      -1
 ```
 
+Aan de regel `Default mount options: user_xattr acl` zie je dat ACL's standaard zijn ingeschakeld.
+
 Met `setfacl` stel je ACL's in en met `getfacl` bekijk je ze.
 
 Belangrijke regels:

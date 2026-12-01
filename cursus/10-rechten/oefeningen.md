@@ -358,33 +358,6 @@ sudo -iu Charlotte rm /home/sales/e1.txt
 
 ## Oefening 1
 
-Kopieer recursief een ACL-map met alles erin naar een nieuwe map. Zoek uit hoe je, met het gebruik van `getfacl` en `setfacl`, de ACL-configuraties van de ene map naar de andere kopieert.
-
-::: details Voorbeeld tonen
-```bash
-# ACL's van SRC exporteren en naar DEST toepassen:
-cp -r /pad/naar/SRC /pad/naar/DEST
-cd /pad/naar/SRC
-getfacl -R . > /tmp/acls.txt
-cd /pad/naar/DEST
-sudo setfacl --restore=/tmp/acls.txt
-```
-:::
-
-## Oefening 2
-
-Zoek hoe je een back-up maakt van de ACL-configuraties die in een directory zijn ingesteld.
-
-::: details Antwoord tonen
-```bash
-getfacl -R /pad/naar/dir > acls-backup.txt
-# herstel vanuit de root van het filesystem (wegens verwijderen van leading slash):
-setfacl --restore=acls-backup.txt
-```
-:::
-
-## Oefening 3
-
 Stel dat je in een bedrijf werkt waar apparaten worden ontworpen, gemaakt, gerepareerd en verkocht. Ingenieurs ontwerpen de apparaten, technici maken en repareren ze, en verkopers verkopen ze. Alle medewerkers werken binnen een centraal Linux-systeem.
 
 **Vereisten:**
@@ -409,96 +382,11 @@ Stel dat je in een bedrijf werkt waar apparaten worden ontworpen, gemaakt, gerep
 
 De userowner van de gedeelde directories is de root gebruiker.
 
-::: details Oplossing tonen
-
-**1) Groepen aanmaken**
-
-```bash
-sudo groupadd ingenieurs
-sudo groupadd technici
-sudo groupadd sales
-```
-
-**2) Gebruikers aanmaken + wachtwoorden instellen**
-
-```bash
-# Ingenieurs (eigen home):
-sudo useradd -m -s /bin/bash -g ingenieurs George
-echo "George:summer1" | sudo chpasswd
-sudo useradd -m -s /bin/bash -g ingenieurs Isla
-echo "Isla:summer2" | sudo chpasswd
-```
-
-```bash
-# Technici (gedeelde home /home/technicians):
-sudo mkdir -p /home/technicians
-sudo chown root:technici /home/technicians
-sudo chmod 2770 /home/technicians
-sudo useradd -M -s /bin/bash -g technici -d /home/technicians Leo
-echo "Leo:winter1" | sudo chpasswd
-sudo useradd -M -s /bin/bash -g technici -d /home/technicians Amelia
-echo "Amelia:winter2" | sudo chpasswd
-```
-
-```bash
-# Sales (eigen home):
-sudo useradd -m -s /bin/bash -g sales Jack
-echo "Jack:spring1" | sudo chpasswd
-sudo useradd -m -s /bin/bash -g sales Grace
-echo "Grace:spring2" | sudo chpasswd
-```
-
-**3) Gedeelde mappen aanmaken en rechten zetten**
-
-```bash
-sudo mkdir -p /home/shared/design /home/shared/info
-
-# /home/shared/design → groep 'ingenieurs', geen toegang voor others
-sudo chown root:ingenieurs /home/shared/design
-sudo chmod 2770 /home/shared/design
-sudo setfacl -d -m u::rwx,g::rwx,o::--- /home/shared/design
-
-# /home/shared/info → groep 'sales' + volledige rechten voor 'ingenieurs'
-sudo chown root:sales /home/shared/info
-sudo chmod 2770 /home/shared/info
-sudo setfacl -m g:ingenieurs:rwx /home/shared/info
-sudo setfacl -d -m u::rwx,g::rwx,o::--- /home/shared/info
-sudo setfacl -d -m g:ingenieurs:rwx /home/shared/info
-```
-
-**4) Testen**
-
-```bash
-# Design-share:
-sudo -u George touch /home/shared/design/spec.txt
-sudo -u Isla bash -c 'echo "ok" >> /home/shared/design/spec.txt'
-
-# Info-share:
-sudo -u Jack touch /home/shared/info/sales.txt
-sudo -u George bash -c 'echo "engineer notes" >> /home/shared/info/sales.txt'
-
-# Technici-home:
-sudo -u Leo touch /home/technicians/task.txt
-sudo -u Amelia bash -c 'echo "done" >> /home/technicians/task.txt'
-```
-
-**5) Controles**
-
-```bash
-getent group ingenieurs technici sales
-id George; id Jack; id Leo
-ls -ld /home/shared/design /home/shared/info /home/technicians
-getfacl /home/shared/design /home/shared/info
-```
-
-**Tip:** Zorg dat de systeem-`umask` groep-schrijfbaar toelaat (bv. `0002`) zodat teamleden elkaars bestanden kunnen bewerken in de shares. Dit kan globaal via `/etc/profile` of per gebruiker in `~/.profile`.
-:::
-
-### Oefening 3.1
+### Oefening 1.1
 
 Maak de mappen, groepen en gebruikers zoals vermeld in bovenstaande situatie.
 
-::: details Oplossing 7.1 tonen
+::: details Oplossing 1.1 tonen
 ```bash
 sudo groupadd ingenieurs
 sudo groupadd technici
@@ -520,11 +408,11 @@ sudo chown root:root /home/shared/design /home/shared/info /home/technicians
 ```
 :::
 
-### Oefening 3.2
+### Oefening 1.2
 
 Geef alle gebruikers de juiste groepen zoals vermeld in bovenstaande situatie.
 
-::: details Oplossing 7.2 tonen
+::: details Oplossing 1.2 tonen
 ```bash
 # Ingenieurs:
 sudo usermod -aG ingenieurs George
@@ -540,11 +428,11 @@ sudo usermod -aG sales Grace
 ```
 :::
 
-### Oefening 3.3
+### Oefening 1.3
 
 Stel alle machtigingen en ACL's in voor het hierboven genoemde scenario. Gebruik de speciale bit setgid **niet**, maar zorg er toch voor dat de ACL's worden overgeërfd naar eventuele later aangemaakte submappen.
 
-::: details Oplossing 7.3 tonen
+::: details Oplossing 1.3 tonen
 ```bash
 # Basisrechten: iedereen mag lezen/uitvoeren in shared:
 sudo chmod 0755 /home/shared/design /home/shared/info
@@ -567,11 +455,11 @@ sudo setfacl -d -m g:technici:rwx /home/technicians
 ```
 :::
 
-## Oefening 4
+## Oefening 2
 
 Maak de directorystructuur met de benodigde gebruikers, groepen en ACL's zoals weergegeven in de onderstaande afbeelding. Test waar de gebruikers Ava en Oliver lees- en bewerkingsrechten hebben.
 
-![oef_8](./assets/folderSecurity.png)
+![oef_2](./assets/folderSecurity.png)
 
 Test waar de gebruikers Ava en Oliver lees- en bewerkingsrechten hebben.
 
@@ -619,5 +507,28 @@ sudo -u Oliver touch /Projects/Class2/ol.txt     # OK
 # Controle:
 sudo getfacl /Projects/Class1
 sudo getfacl /Projects/Class2
+```
+:::
+
+## Oefening 3
+
+Kopieer recursief een map met alles erin naar een nieuwe map, zodat ook de ACL's van de map en de bestanden worden meegekopieerd.
+
+::: details Oplossing tonen
+```bash
+sudo cp -a /pad/naar/SRC /pad/naar/DEST   # -a (archive) is recursief en behoudt ook rechten, eigenaars en ACL's
+getfacl -R /pad/naar/DEST                  # controle
+```
+:::
+
+## Oefening 4
+
+Zoek hoe je een back-up maakt van de ACL-configuraties die in een directory zijn ingesteld.
+
+::: details Antwoord tonen
+```bash
+getfacl -R /pad/naar/dir > acls-backup.txt
+# herstel vanuit de root van het filesystem (wegens verwijderen van leading slash):
+setfacl --restore=acls-backup.txt
 ```
 :::

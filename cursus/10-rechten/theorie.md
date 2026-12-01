@@ -768,7 +768,7 @@ student@linux-ess:~$ ls -l memo
 -rw-rw-r--+ 1 student student 0 Nov 11 14:15 memo
 ```
 
- We zien hierboven dat het masker van het bestand memo terug op rw- staat. Dit komt omdat we een ACL hebben veranderd en het masker dan automatisch terug wordt gezet zodanig dat alle gebruikers-ACLs en groep-ACLs dan ook kunnen worden toegepast (user : teacher : rw-).
+We zien hierboven dat het masker van het bestand `memo` weer op `rw-` staat. Na elke wijziging van een ACL berekent `setfacl` het masker opnieuw: het wordt de som van de rechten van de groep van het bestand en alle ACL's op gebruikers en groepen. Hier is dat `rw-` (`user:teacher` en `group` hebben allebei `rw-`), zodat die rechten ook echt worden toegepast.
 
 Als we alle ACL-instellingen uit een bestand willen verwijderen, kunnen we de optie -b gebruiken:
 

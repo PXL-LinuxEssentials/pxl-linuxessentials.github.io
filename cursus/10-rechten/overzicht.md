@@ -139,7 +139,7 @@ ACL's laten je een bestand delen met één gebruiker of groep, zonder de gewone 
 | `getfacl memo` | ACL's tonen |
 | `setfacl -m u:teacher:rw memo` | ACL voor een gebruiker toevoegen of wijzigen |
 | `setfacl -m g:it:rw memo` | ACL voor een groep toevoegen of wijzigen |
-| `setfacl -m m:r memo` | de **mask** (maximum aan rechten) wijzigen |
+| `setfacl -m m:r memo` | het **masker** (`mask`, maximum aan rechten) wijzigen |
 | `setfacl -x g:it memo` | één ACL verwijderen |
 | `setfacl -b memo` | alle ACL's verwijderen |
 | `setfacl -m d:g:it:rwx memos` | **default**-ACL op een map, die nieuwe bestanden en mappen erven (ook `-d`) |
@@ -149,7 +149,7 @@ ACL's laten je een bestand delen met één gebruiker of groep, zonder de gewone 
 * **ACL's gaan voor** op de gewone rechten, behalve voor de rechten van de eigenaar. Als `user::r--` is, blijft het bij lezen, ook met een ACL `u:student:rw`.
 * **Gebruiker-ACL wint van groep-ACL:** zit iemand in een gebruiker-ACL én in een groep-ACL, dan tellen alleen de gebruikersrechten.
 * **Groepen tellen op:** zit je in twee groepen met `r--` en `rwx`, dan heb je `rwx`.
-* **Mask:** het maximum voor alle ACL's en voor de groepsrechten. Zet je de mask op `r--`, dan toont `getfacl` bij de rest `#effective:r--`. Na een wijziging van een ACL wordt de mask automatisch bijgewerkt.
+* **Masker (`mask`):** het maximum voor alle ACL's en voor de groepsrechten. Zet je het masker op `r--`, dan toont `getfacl` bij de rest `#effective:r--`. Na een wijziging van een ACL wordt het masker automatisch bijgewerkt.
 * **Mappen:** de gebruiker of groep heeft ook `x` op de map zelf nodig, anders komt hij er niet in. Een default-ACL werkt dus alleen als die rechten er zijn.
 
 ## Valkuilen
@@ -159,7 +159,7 @@ ACL's laten je een bestand delen met één gebruiker of groep, zonder de gewone 
 3. **Setgid vergeten** op een gedeelde map: bestanden krijgen de primaire groep van de maker.
 4. **Sticky-bit zonder `fs.protected_regular=1`:** verwijderen kan niet meer, maar overschrijven wel.
 5. **umask in de terminal ingesteld:** is weg na het afsluiten. Zet het in `~/.profile`.
-6. **Een ACL die niet werkt:** controleer de mask en of de gebruiker ook `x` heeft op de map.
+6. **Een ACL die niet werkt:** controleer het masker en of de gebruiker ook `x` heeft op de map.
 :::
 
 ## Test jezelf
@@ -199,6 +199,6 @@ Gebruikers kunnen in die map alleen hun eigen bestanden verwijderen of hernoemen
 `setfacl -m u:teacher:rw memo`. Controleren met `getfacl memo`. Je ziet ook een `+` in `ls -l`.
 :::
 
-::: details 10. Je zet de mask op r--. Wat gebeurt er met de ACL u:teacher:rw?
-De effectieve rechten van teacher worden `r--`. De mask is een maximum voor alle ACL's.
+::: details 10. Je zet het masker op r--. Wat gebeurt er met de ACL u:teacher:rw?
+De effectieve rechten van teacher worden `r--`. Het masker is een maximum voor alle ACL's.
 :::

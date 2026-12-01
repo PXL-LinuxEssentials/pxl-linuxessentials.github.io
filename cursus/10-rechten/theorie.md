@@ -682,8 +682,8 @@ Alleen de **eigenaar** van het bestand of de map (en root) kan ACL's instellen. 
 Linux controleert in deze volgorde en stopt bij de eerste regel die van toepassing is:
 
 1. Ben je de **eigenaar**? Dan geldt de regel van de eigenaar. Heeft de eigenaar `r--`, dan blijft het bij lezen, ook met een ACL `u:student:rw`.
-2. Staat er een ACL-regel op **jouw gebruikersnaam** (`u:liam:...`)? Dan geldt **alleen die regel**, beperkt door de mask (zie verderop).
-3. Anders gelden de **groepen**: de groep van het bestand en de ACL-groepen (`g:it:...`) waar je lid van bent. Hun rechten tellen bij elkaar op: zit je in twee groepen met `r--` en `rwx`, dan heb je `rwx`.
+2. Staat er een ACL-regel op **jouw gebruikersnaam** (`u:liam:...`)? Dan geldt **alleen die regel**, beperkt door het masker (`mask`, zie verderop).
+3. Anders gelden de **groepen**: de groep van het bestand en de ACL-groepen (`g:it:...`) waar je lid van bent. Hun rechten tellen bij elkaar op (ook beperkt door het masker): zit je in twee groepen met `r--` en `rwx`, dan heb je `rwx`.
 
 Heb je dus een ACL op een gebruiker én op een groep waar die gebruiker in zit, dan worden **alleen de gebruikersrechten** toegepast.
 :::
@@ -729,7 +729,7 @@ other::r--
 
  Om de gebruiker 'teacher' toegang te geven tot het bestand memo uit de homefolder van 'student' , moeten we enkele machtigingen bewerken. Een mogelijke oplossing zou zijn: setfacl -m u:teacher:rx /home/student. Nu kan de leraar de homefolder van de student openen en bekijken.
 
- In het vorige voorbeeld zien we ook een regel met de optie mask. Deze optie bepaalt de maximale machtiging en heeft ook voorrang op de reguliere bestandsmachtigingen, behalve voor de eigenaar van het bestand. We kunnen deze parameter als volgt toevoegen:
+ In het vorige voorbeeld zien we ook de regel `mask`. Dit **masker** bepaalt de maximale machtiging en heeft ook voorrang op de reguliere bestandsmachtigingen, behalve voor de eigenaar van het bestand. We kunnen deze parameter als volgt toevoegen:
 
 ```bash
 student@linux-ess:~$ setfacl -m m:r memo  # mask op r-- zetten
@@ -748,7 +748,7 @@ student@linux-ess:~$ ls -l memo
 -rw-r--r--+ 1 student student 0 Nov 11 14:15 memo
 ```
 
- De mask is te zien als groepsrechten bij een ls -l. Merk ook op dat iedereen die in de groep student zit ook geen write-rechten meer heeft!
+ Het masker is te zien als groepsrechten bij een ls -l. Merk ook op dat iedereen die in de groep student zit ook geen write-rechten meer heeft!
 
 Als we een ACL-instelling uit het bestand willen verwijderen, kunnen we de optie -x gebruiken:
 
@@ -768,7 +768,7 @@ student@linux-ess:~$ ls -l memo
 -rw-rw-r--+ 1 student student 0 Nov 11 14:15 memo
 ```
 
- We zien hierboven dat de mask van het bestand memo terug op rw- staat. Dit komt omdat we een ACL hebben veranderd en de mask dan automatisch terug wordt gezet zodanig dat alle gebruikers-ACLs en groep-ACLs dan ook kunnen worden toegepast (user : teacher : rw-).
+ We zien hierboven dat het masker van het bestand memo terug op rw- staat. Dit komt omdat we een ACL hebben veranderd en het masker dan automatisch terug wordt gezet zodanig dat alle gebruikers-ACLs en groep-ACLs dan ook kunnen worden toegepast (user : teacher : rw-).
 
 Als we alle ACL-instellingen uit een bestand willen verwijderen, kunnen we de optie -b gebruiken:
 

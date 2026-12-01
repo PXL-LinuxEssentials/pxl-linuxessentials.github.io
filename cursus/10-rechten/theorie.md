@@ -682,8 +682,14 @@ Belangrijke regels:
 * ACL's gaan **voor op de gewone rechten**, behalve voor de rechten van de eigenaar. Zijn de rechten van de eigenaar beperkter dan zijn ACL (bijvoorbeeld `r--` met ACL `u:student:rw`), dan blijft het bij lezen.
 * De ACL's van de groepen waar je lid van bent **tellen op**. Zit je in twee groepen met `r--` en `rwx`, dan heb je `rwx`.
 
-::: warning Gebruiker-ACL overschrijft groep-ACL
-Als je ACL-rechten hebt ingesteld op zowel een gebruiker als op een groep waar die gebruiker in zit, dan worden **alleen de gebruikersrechten** toegepast!
+::: info Welke ACL-regel geldt voor jou?
+Linux controleert in deze volgorde en stopt bij de eerste regel die van toepassing is:
+
+1. Ben je de **eigenaar**? Dan geldt de regel van de eigenaar.
+2. Staat er een ACL-regel op **jouw gebruikersnaam** (`u:liam:...`)? Dan geldt **alleen die regel**, beperkt door de mask (zie verderop).
+3. Anders gelden de **groepen**: de groep van het bestand en de ACL-groepen (`g:it:...`) waar je lid van bent. Hun rechten tellen bij elkaar op.
+
+Heb je dus een ACL op een gebruiker én op een groep waar die gebruiker in zit, dan worden **alleen de gebruikersrechten** toegepast.
 :::
 
 Met het commando setfacl kunnen we ACL's wijzigen (-m) of verwijderen (-x).

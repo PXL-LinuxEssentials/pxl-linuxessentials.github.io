@@ -676,18 +676,14 @@ Aan de regel `Default mount options: user_xattr acl` zie je dat ACL's standaard 
 
 Met `setfacl` stel je ACL's in en met `getfacl` bekijk je ze.
 
-Belangrijke regels:
-
-* Alleen de **eigenaar** van het bestand of de map (en root) kan ACL's instellen. Een ACL geeft je enkel toegang tot het bestand of de map. Met `u:liam:rwx` kan Liam dus lezen, schrijven en uitvoeren, maar hij kan `setfacl` er niet op gebruiken.
-* ACL's gaan **voor op de gewone rechten**, behalve voor de rechten van de eigenaar. Zijn de rechten van de eigenaar beperkter dan zijn ACL (bijvoorbeeld `r--` met ACL `u:student:rw`), dan blijft het bij lezen.
-* De ACL's van de groepen waar je lid van bent **tellen op**. Zit je in twee groepen met `r--` en `rwx`, dan heb je `rwx`.
+Alleen de **eigenaar** van het bestand of de map (en root) kan ACL's instellen. Een ACL geeft je enkel toegang tot het bestand of de map. Met `u:liam:rwx` kan Liam dus lezen, schrijven en uitvoeren, maar hij kan `setfacl` er niet op gebruiken.
 
 ::: info Welke ACL-regel geldt voor jou?
 Linux controleert in deze volgorde en stopt bij de eerste regel die van toepassing is:
 
-1. Ben je de **eigenaar**? Dan geldt de regel van de eigenaar.
+1. Ben je de **eigenaar**? Dan geldt de regel van de eigenaar. Heeft de eigenaar `r--`, dan blijft het bij lezen, ook met een ACL `u:student:rw`.
 2. Staat er een ACL-regel op **jouw gebruikersnaam** (`u:liam:...`)? Dan geldt **alleen die regel**, beperkt door de mask (zie verderop).
-3. Anders gelden de **groepen**: de groep van het bestand en de ACL-groepen (`g:it:...`) waar je lid van bent. Hun rechten tellen bij elkaar op.
+3. Anders gelden de **groepen**: de groep van het bestand en de ACL-groepen (`g:it:...`) waar je lid van bent. Hun rechten tellen bij elkaar op: zit je in twee groepen met `r--` en `rwx`, dan heb je `rwx`.
 
 Heb je dus een ACL op een gebruiker én op een groep waar die gebruiker in zit, dan worden **alleen de gebruikersrechten** toegepast.
 :::

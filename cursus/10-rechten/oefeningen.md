@@ -42,7 +42,7 @@ grep -w root /etc/group    # of: getent group root
 
 ## Oefening 4
 
-Kan je het `ls` commando in de directory `/root` gebruiken? JA / NEE
+Kan je, ingelogd als student, het `ls` commando in de directory `/root` gebruiken? JA / NEE
 
 ::: details Oplossing tonen
 **NEE** — `/root` heeft typisch rechten `700` → alleen de user root kan erin.

@@ -678,7 +678,7 @@ Met `setfacl` stel je ACL's in en met `getfacl` bekijk je ze.
 
 Belangrijke regels:
 
-* Alleen de **eigenaar** van het bestand of de map (en root) kan ACL's instellen. Heb je zelf een ACL-regel met `rwx`, dan mag je daarom nog niet de ACL's wijzigen.
+* Alleen de **eigenaar** van het bestand of de map (en root) kan ACL's instellen. Een ACL geeft je enkel toegang tot het bestand of de map. Met `u:liam:rwx` kan Liam dus lezen, schrijven en uitvoeren, maar hij kan `setfacl` er niet op gebruiken.
 * ACL's gaan **voor op de gewone rechten**, behalve voor de rechten van de eigenaar. Zijn de rechten van de eigenaar beperkter dan zijn ACL (bijvoorbeeld `r--` met ACL `u:student:rw`), dan blijft het bij lezen.
 * De ACL's van de groepen waar je lid van bent **tellen op**. Zit je in twee groepen met `r--` en `rwx`, dan heb je `rwx`.
 

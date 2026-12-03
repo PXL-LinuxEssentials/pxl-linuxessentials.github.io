@@ -130,7 +130,7 @@ student@linux-ess:~$ which reboot
 /usr/sbin/reboot
 ```
 
-### Datum met shell embedding
+### Datum met command substitution
 Laten we ons script uitbreiden met wat handige logica om te gebruiken om een bepaald commando in een ander commando uit te voeren. We bewerken de inhoud van het script als volgt:
 
 ```bash
@@ -156,7 +156,7 @@ this is our first bash script
 the date of today is Tue Jun 28 22:04:09 CEST 2035
 ```
 
-Het concept dat we hier hebben gebruikt, heet shell embedding. De $(...) syntaxis opent een nieuwe (sub)shell en voert een commando uit. De uitvoer van het date-commando wordt dan direct gebruikt in het echo commando.
+Het concept dat we hier hebben gebruikt, heet **command substitution**. De `$(...)`-syntaxis voert het commando uit in een subshell en vervangt `$(...)` door de uitvoer van dat commando. De uitvoer van `date` wordt dus direct gebruikt in het `echo`-commando.
 
 Als je de datum liever in de Belgische notatie hebt, kan je onderstaande doen:
 

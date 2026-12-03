@@ -180,7 +180,7 @@ Maak de map aan met `mkdir ~/bin` en log opnieuw in. `.profile` voegt ze dan toe
 :::
 
 ::: details 4. Wat doet $(date) in een script, en hoe heet dat?
-Het voert `date` uit en voegt de uitvoer in op die plaats (command substitution of shell embedding). Je kan het resultaat ook in een variabele bewaren: `d=$(date)`.
+Het voert `date` uit en voegt de uitvoer in op die plaats (*command substitution*). Je kan het resultaat ook in een variabele bewaren: `d=$(date)`.
 :::
 
 ::: details 5. Wat toont ./params.sh a b, als het script echo $2 bevat?
